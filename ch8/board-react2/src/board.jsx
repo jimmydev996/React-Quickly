@@ -1,28 +1,9 @@
-React = (typeof module !== 'undefined' && module.exports) ? require('react/addons') : window.React
+React = require('react')
+ReactDOM = require('react-dom')
+request = require('request')
 
-var Header = React.createClass({
-  render: function(){
-    return (
-      <h1>Message Board</h1>
-    )
-  }
-})
-
-var Footer = React.createClass({
-  render: function(){
-    return (
-      <div>
-        <hr />
-        <div className="row-fluid">
-          <div className="span12">
-            <div>The React.js Course by Azat (<a href="http://twitter.com/azat_co" target="_blank">@azat_co</a>)</div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-})
-
+var url = 'http://localhost:3000/messages'
+var fD = ReactDOM.findDOMNode
 
 var MessageList = React.createClass({
   render: function(){
@@ -57,7 +38,6 @@ var MessageList = React.createClass({
 
 var NewMessage = React.createClass({
   addMessage: function(){
-    var fD = React.findDOMNode
     this.props.addMessageCb({
       name: fD(this.refs.name).value,
       message: fD(this.refs.message).value
@@ -83,16 +63,16 @@ var NewMessage = React.createClass({
   }
 })
 
-var MessageBoard = React.createClass({
+module.exports = MessageBoard = React.createClass({
   getInitialState: function(ops){
     if (this.props.messages) return {messages: this.props.messages}
   },
   componentDidMount: function(){
-    var url = 'http://localhost:5000/messages'
+
     var _this = this
-    $.getJSON(url, function(result){
-      // console.log(result)
-      if(!result || !result || !result.length){
+    request.get(url, function(result){
+      console.log(result)
+      if(!result || !result.length){
         return;
       }
       // console.log(result)
@@ -102,11 +82,11 @@ var MessageBoard = React.createClass({
   addMessage: function(message){
     var messages = this.state.messages
     var _this = this
-    $.post( 'http://localhost:5000/messages', message, function(data) {
-      if(!data){
+    request({method: 'POST', url: url, json: message}, function(error, response, body) {
+      if(!body || error){
         return console.error('Failed to save');
       }
-      messages.unshift(data)
+      messages.unshift(body)
       _this.setState({messages: messages})
     });
   },
@@ -119,14 +99,3 @@ var MessageBoard = React.createClass({
     )
   }
 })
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    Header: Header,
-    Footer: Footer,
-    MessageBoard: MessageBoard
-  }
-} else {
-  React.render(<Header />, document.getElementById('header'))
-  React.render(<Footer />, document.getElementById('footer'))
-  React.render(<MessageBoard messages={messages}/>, document.getElementById('message-board'))
-}
