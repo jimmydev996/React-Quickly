@@ -8,10 +8,12 @@ var Clock = React.createClass({
   launchClock: function() {
     var _this = this
     setInterval(function(){
-      _this.setState({currentTime: (new Date()).toLocaleString()})
-    }, 1000)
+      console.log('updating...')
+      this.setState({currentTime: (new Date()).toLocaleString()})
+    }.bind(this), 1000)
   },
   render: function(){
+    console.log('rendering...')
     return <div>{this.state.currentTime}</div>
   }
 })

@@ -1,5 +1,5 @@
 var Clock = React.createClass({
-  displayName: "Clock",
+  displayName: 'Clock',
 
   getInitialState: function () {
     this.launchClock();
@@ -10,12 +10,14 @@ var Clock = React.createClass({
   launchClock: function () {
     var _this = this;
     setInterval(function () {
-      _this.setState({ currentTime: new Date().toLocaleString() });
-    }, 1000);
+      console.log('updating...');
+      this.setState({ currentTime: new Date().toLocaleString() });
+    }.bind(this), 1000);
   },
   render: function () {
+    console.log('rendering...');
     return React.createElement(
-      "div",
+      'div',
       null,
       this.state.currentTime
     );
