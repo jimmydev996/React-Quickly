@@ -1,4 +1,4 @@
 ReactDOM.render(
-  <Clock />,
+  <Mouse />,
   document.getElementById('content')
 )
