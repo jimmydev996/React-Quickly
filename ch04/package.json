@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build-clock": "./node_modules/.bin/babel clock/jsx -d clock/js",
-    "build-clock-2": "./node_modules/.bin/babel clock-2/jsx -d clock-2/js -w"
+    "build-clock-analog-digital": "./node_modules/.bin/babel clock-analog-digital/jsx -d clock-analog-digital/js -w"
   },
   "keywords": [
     "react.js"
