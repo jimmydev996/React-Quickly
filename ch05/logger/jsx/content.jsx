@@ -1,12 +1,12 @@
-
-let Content = React.createClass({
-  getInitialState(){
+class Content extends React.Component {
+  constructor(props) {
+    super(props)
     this.launchClock()
-    return {
+    this.state = {
       counter: 0,
       currentTime: (new Date()).toLocaleString()
     }
-  },
+  }
   launchClock() {
     setInterval(()=>{
       this.setState({
@@ -14,47 +14,51 @@ let Content = React.createClass({
         currentTime: (new Date()).toLocaleString()
       })
     }, 1000)
-  },
-  render(){
+  }
+  render() {
     if (this.state.counter > 2) return <div/>
     return <Display time={this.state.currentTime}></Display>
   }
-})
-let Display = React.createClass({
-  componentWillMount: function(){
+}
+class Display extends React.Component {
+  constructor(props) {
+    super(props)
+    console.log('constructor')
+  }
+  componentWillMount() {
     console.log('componentWillMount is triggered')
-  },
-  componentDidMount: function(e){
+  }
+  componentDidMount(e) {
     console.log('componentDidMount is triggered')
     console.log('DOM node: ', ReactDOM.findDOMNode(this))
-  },
-  componentWillReceiveProps: function(newProps){
+  }
+  componentWillReceiveProps(newProps) {
     console.log('componentWillReceiveProps is triggered')
     console.log('new props: ', newProps)
-  },
-  shouldComponentUpdate: function(newProps, newState){
+  }
+  shouldComponentUpdate(newProps, newState) {
     console.log('shouldComponentUpdate is triggered')
     console.log('new props: ', newProps)
     console.log('new state: ', newState)
     return true
-  },
-  componentWillUpdate: function(newProps, newState){
+  }
+  componentWillUpdate(newProps, newState) {
     console.log('componentWillUpdate is triggered')
     console.log('new props: ', newProps)
     console.log('new state: ', newState)
-  },
-  componentDidUpdate: function(oldProps, oldState){
+  }
+  componentDidUpdate(oldProps, oldState) {
     console.log('componentDidUpdate is triggered')
     console.log('new props: ', oldProps)
     console.log('old props: ', oldState)
-  },
-  componentWillUnmount: function(){
+  }
+  componentWillUnmount() {
     console.log('componentWillUnmount')
-  },
-  render: function() {
+  }
+  render() {
     // console.log('rendering... Display')
     return (
       <div>{this.props.time}</div>
     )
   }
-})
+}
